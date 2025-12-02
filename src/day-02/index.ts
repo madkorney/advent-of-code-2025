@@ -9,7 +9,6 @@ const TEST_ANSWER_B = 4174379265;
 
 const transformInputData = (inputData: string[]) => {
   const output = inputData[0].split(',').map((range) => range.split('-').map(Number));
-  // console.log(output);
   return output;
 };
 
@@ -30,14 +29,12 @@ const taskA = (inputData: string[], option?: string): number => {
         if (h1 === h2) {
           ids.push(k);
           summOfIds += k;
-          // option && console.log(k);
         }
       }
     }
   }
-  // option && console.log(summOfIds);
 
-  const answer = summOfIds; // your solution here
+  const answer = summOfIds;
   console.timeEnd(timer);
   return answer;
 };
@@ -56,7 +53,6 @@ const taskB = (inputData: string[], option?: string): number => {
       const l = s.length;
       for (let j = 1; j <= l / 2; j++) {
         const regex = new RegExp(`^(?:${s.slice(0, j)})+$`);
-        // option && console.log(s, s.slice(0, j), regex.test(s));
         if (regex.test(s)) {
           ids.push(k);
           summOfIds += k;
@@ -67,7 +63,7 @@ const taskB = (inputData: string[], option?: string): number => {
   }
   option && console.log(ids);
 
-  const answer = summOfIds; // your solution here
+  const answer = summOfIds;
   console.timeEnd(timer);
   return answer;
 };
