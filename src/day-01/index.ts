@@ -5,11 +5,10 @@ const DAY_NUMBER_FORMATTED = DAY_NUMBER.toString(10).padStart(2, '0');
 const TEST_ANSWER_A = 3;
 const TEST_ANSWER_B = 6;
 
-const START_POS = 50;
 // ======= Day 01 ======
+const START_POS = 50;
 
 const transformInputData = (inputData: string[]) => {
-  //parse input if required
   let fullCircleClicks = 0;
   const output = inputData.map((command) => {
     const sign = command.slice(0, 1) === 'L' ? -1 : 1;
@@ -30,18 +29,16 @@ const taskA = (inputData: string[], option?: string): number => {
 
   for (let i = 0; i < data.length; i += 1) {
     if (pos + data[i] > 99) {
-      pos = -99 + pos + data[i] - 1;
+      pos = pos + data[i] - 100;
     } else if (pos + data[i] < 0) {
-      pos = 99 + pos + data[i] + 1;
+      pos = pos + data[i] + 100;
     } else {
       pos = pos + data[i];
     }
     if (pos === 0) zeroCount += 1;
-    option && console.log(i, data[i], 'pos: ', pos, 'count: ', zeroCount);
   }
   console.timeEnd(timer);
-  console.log(data.reduce((acc, cur) => acc + cur, 0));
-  const answer = zeroCount; // your solution here
+  const answer = zeroCount;
 
   return answer;
 };
@@ -56,19 +53,17 @@ const taskB = (inputData: string[], option?: string): number => {
   for (let i = 0; i < data.length; i += 1) {
     if (pos + data[i] > 99) {
       if (pos !== 0) zeroCount += 1;
-      pos = -99 + pos + data[i] - 1;
+      pos = pos + data[i] - 100;
     } else if (pos + data[i] < 0) {
       if (pos !== 0) zeroCount += 1;
-      pos = 99 + pos + data[i] + 1;
+      pos = pos + data[i] + 100;
     } else {
       pos = pos + data[i];
       if (pos === 0) zeroCount += 1;
     }
-    option && console.log(i, data[i], 'pos: ', pos, 'count: ', zeroCount);
   }
   console.timeEnd(timer);
-  console.log(data.reduce((acc, cur) => acc + cur, 0));
-  const answer = zeroCount; // your solution here
+  const answer = zeroCount;
   return answer;
 };
 
