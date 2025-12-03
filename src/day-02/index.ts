@@ -52,11 +52,13 @@ const taskB = (inputData: string[], option?: string): number => {
       const s = `${k}`;
       const l = s.length;
       for (let j = 1; j <= l / 2; j++) {
-        const regex = new RegExp(`^(?:${s.slice(0, j)})+$`);
-        if (regex.test(s)) {
-          ids.push(k);
-          summOfIds += k;
-          break;
+        if (l % j === 0) {
+          const regex = new RegExp(`^(?:${s.slice(0, j)})+$`);
+          if (regex.test(s)) {
+            ids.push(k);
+            summOfIds += k;
+            break;
+          }
         }
       }
     }
